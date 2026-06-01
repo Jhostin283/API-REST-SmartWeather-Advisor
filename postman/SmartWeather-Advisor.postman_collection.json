@@ -1,0 +1,260 @@
+{
+  "info": {
+    "_postman_id": "9b6c0ff0-6df3-4c92-8f45-smartweather01",
+    "name": "SmartWeather Advisor",
+    "description": "Coleccion de consultas para probar la API REST SmartWeather Advisor en Spring Boot.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Weather Insights - Turista",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/weather-insights?city=Lima&profile=turista",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather-insights"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Lima",
+              "description": "Ciudad a consultar."
+            },
+            {
+              "key": "profile",
+              "value": "turista",
+              "description": "Perfil del usuario."
+            }
+          ]
+        },
+        "description": "Consulta recomendaciones climaticas personalizadas para un turista."
+      },
+      "response": []
+    },
+    {
+      "name": "Weather Insights - Atleta",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/weather-insights?city=Bogota&profile=atleta",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather-insights"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Bogota"
+            },
+            {
+              "key": "profile",
+              "value": "atleta"
+            }
+          ]
+        },
+        "description": "Consulta recomendaciones para entrenamiento y actividad fisica."
+      },
+      "response": []
+    },
+    {
+      "name": "Weather Insights - Estudiante",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/weather-insights?city=Quito&profile=estudiante",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather-insights"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Quito"
+            },
+            {
+              "key": "profile",
+              "value": "estudiante"
+            }
+          ]
+        },
+        "description": "Consulta recomendaciones para traslados, clases y vestimenta de estudiante."
+      },
+      "response": []
+    },
+    {
+      "name": "Weather Insights - Trabajador",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/weather-insights?city=Santiago&profile=trabajador",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather-insights"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Santiago"
+            },
+            {
+              "key": "profile",
+              "value": "trabajador"
+            }
+          ]
+        },
+        "description": "Consulta recomendaciones para jornada laboral, traslado y trabajo exterior."
+      },
+      "response": []
+    },
+    {
+      "name": "Error - Perfil no soportado",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/weather-insights?city=Lima&profile=desarrollador",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather-insights"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Lima"
+            },
+            {
+              "key": "profile",
+              "value": "desarrollador"
+            }
+          ]
+        },
+        "description": "Debe responder 422 porque el perfil no esta permitido."
+      },
+      "response": []
+    },
+    {
+      "name": "Error - Ciudad faltante",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/weather-insights?profile=turista",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather-insights"
+          ],
+          "query": [
+            {
+              "key": "profile",
+              "value": "turista"
+            }
+          ]
+        },
+        "description": "Debe responder 400 porque falta el parametro city."
+      },
+      "response": []
+    },
+    {
+      "name": "Error - Ciudad no encontrada",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/weather-insights?city=CiudadInexistenteXYZ&profile=turista",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather-insights"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "CiudadInexistenteXYZ"
+            },
+            {
+              "key": "profile",
+              "value": "turista"
+            }
+          ]
+        },
+        "description": "Debe responder 404 si OpenWeatherMap no reconoce la ciudad."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9005",
+      "type": "string"
+    }
+  ]
+}
